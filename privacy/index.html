@@ -58,6 +58,10 @@
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--brand); }
   @media (max-width: 600px) { main { padding: 2.5rem 1.25rem 4rem; } nav { padding: 1rem; } }
+  .version-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.5rem; margin: 0 0 2rem; font-size: 0.85rem; color: var(--muted); }
+  .version-box ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .version-box li { margin: 0.25rem 0; }
+  .archive-banner { background: rgba(243,186,47,0.1); border: 1px solid rgba(243,186,47,0.35); border-radius: 12px; padding: 1rem 1.5rem; margin: 0 0 2rem; color: var(--text); font-size: 0.9rem; }
 </style>
 </head>
 <body>
@@ -70,7 +74,13 @@
 <main>
   <span class="page-label">Rechtliches &amp; Datenschutz</span>
   <h1>Datenschutzerklärung</h1>
-  <p class="last-updated">Stand: Dezember 2026</p>
+  <p class="last-updated">Version 1 · Stand: Dezember 2026</p>
+  <div class="version-box">
+    <strong>Versionsverlauf</strong>
+    <ul>
+      <li>Version 1 (Stand: Dezember 2026) – <strong>aktuell</strong> · <a href="v1/">Archivierte Fassung</a></li>
+    </ul>
+  </div>
 
   <div class="card">
     <p>InvestLog ist eine Anwendung zur privaten Erfassung von Wertpapiertransaktionen und zur rechnerischen Vorbereitung von Steuerunterlagen für österreichische Anleger. Die App wird derzeit im Rahmen einer kostenlosen öffentlichen Beta-Phase bereitgestellt. Es werden keine Daten verkauft, kein Tracking durchgeführt, keine Werbe-IDs verwendet und keine Werbung geschaltet.</p>
