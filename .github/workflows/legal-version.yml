@@ -1,0 +1,47 @@
+name: Update legal version
+
+# Bei einem Tag privacy-vN oder terms-vN wird legal-version.json auf die
+# höchste vorhandene Versionsnummer gesetzt. Die App liest die Datei und
+# fordert alle Nutzer zur erneuten Zustimmung auf.
+on:
+  push:
+    tags:
+      - 'privacy-v[0-9]+'
+      - 'terms-v[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legal-version
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Compute highest version and update file
+        id: bump
+        run: |
+          git fetch --tags --force
+          max=$(git tag -l 'privacy-v*' 'terms-v*' | sed -E 's/^[a-z]+-v//' | grep -E '^[0-9]+$' | sort -n | tail -1)
+          echo "Highest legal version: $max"
+          printf '{"version": %s}\n' "$max" > legal-version.json
+          echo "version=$max" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- legal-version.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add legal-version.json
+          git commit -m "chore(legal): set legal version to ${{ steps.bump.outputs.version }}"
+          git push origin main
